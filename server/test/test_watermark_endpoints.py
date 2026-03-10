@@ -332,3 +332,14 @@ class TestReadWatermark:
                            })
 
         assert resp.status_code == 401
+
+    def test_exam(self, client):
+        a = 'hello',
+
+        resp = client.get('/exam')
+        data = resp.get_json()
+        assert resp.status_code == 200
+
+        assert data['message'] == 'hello'
+
+

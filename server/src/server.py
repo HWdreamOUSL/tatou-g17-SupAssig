@@ -268,6 +268,11 @@ def create_app():
             app.logger.warning(f"Health check: database connection failed - {e}")
         return jsonify({"message": "The server is up and running.", "db_connected": db_ok}), 200
 
+
+    @app.get("/exam")
+    def exam():
+        return jsonify({"message": "hello"}), 200
+
     @app.get("/metrics")
     def metrics():
         try:
